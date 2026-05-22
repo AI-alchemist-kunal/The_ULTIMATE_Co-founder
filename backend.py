@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from crewai import Agent, Task, Crew, Process
-from langchain_groq import ChatGroq
+from crewai import LLM
 from langchain_community.tools import DuckDuckGoSearchRun
 from crewai.tools import tool  # <-- We added this import!
 
@@ -17,12 +17,12 @@ def search_tool(query: str) -> str:
 def run_cofounder_crew(project_idea: str) -> str:
     """Executes the AI co-founder crew and returns their strategy."""
     
-    # Initialize Llama 3.3 #earlier gemini 1.5 pro
-    llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
-    temperature=0.5,
-    api_key=os.getenv("GROQ_API_KEY")
-)
+    # Initialize Llama 3.1  #earlier it was gemini 1.5 pro
+    llm = LLM(
+        model="groq/llama-3.1-8b-instant",
+        api_key=os.getenv("GROQ_API_KEY"),
+        max_tokens=600
+    )
 
     # 3. Define the Agents
     researcher = Agent(
@@ -32,7 +32,7 @@ def run_cofounder_crew(project_idea: str) -> str:
         allow_delegation=False,
         tools=[search_tool],  # <-- We are now using the wrapped tool here!
         llm=llm,
-        verbose=True
+        verbose=False
     )
 
     pm = Agent(
