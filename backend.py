@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from crewai import Agent, Task, Crew, Process
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 from langchain_community.tools import DuckDuckGoSearchRun
 from crewai.tools import tool  # <-- We added this import!
 
@@ -17,8 +17,12 @@ def search_tool(query: str) -> str:
 def run_cofounder_crew(project_idea: str) -> str:
     """Executes the AI co-founder crew and returns their strategy."""
     
-    # Initialize Gemini 1.5 Pro
-    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.5)
+    # Initialize Llama 3.3 #earlier gemini 1.5 pro
+    llm = ChatGroq(
+    model="llama-3.3-70b-versatile",
+    temperature=0.5,
+    api_key=os.getenv("GROQ_API_KEY")
+)
 
     # 3. Define the Agents
     researcher = Agent(

@@ -19,10 +19,10 @@ idea_input = st.text_area(
     height=100
 )
 
-# Execution button
+# Execution button on Streamlit
 if st.button("Consult the Team"):
-    if not os.environ.get("GOOGLE_API_KEY"):
-        st.error("Missing GOOGLE_API_KEY. Please check your .env file.")
+    if not os.environ.get("GROQ_API_KEY"):
+        st.error("Missing GROQ_API_KEY. Please check your .env file.")
     else:
         # Show a loading spinner while the agents work
         with st.spinner("The AI team is researching and drafting the spec... this takes about 60-90 seconds."):
